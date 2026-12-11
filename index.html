@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailAlert Staff Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT BLUE SECTION -->
+        <div class="login-left">
+
+            <div class="logo">
+                <span class="logo-icon">🚆</span>
+
+                <div>
+                    <h2>RailAlert</h2>
+                    <p>Staff Management Portal</p>
+                </div>
+            </div>
+
+            <div class="welcome-content">
+
+                <h1>
+                    Safer Crossings.<br>
+                    Smarter Operations.
+                </h1>
+
+                <p>
+                    A unified platform for railway staff to monitor
+                    crossings, manage train alerts and coordinate
+                    railway operations.
+                </p>
+
+                <div class="features">
+                    <p>✓ Crossing Status Monitoring</p>
+                    <p>✓ Train Arrival Notifications</p>
+                    <p>✓ Railway Operations Management</p>
+                </div>
+
+            </div>
+
+            <p class="copyright">
+                © 2026 RailAlert. All rights reserved.
+            </p>
+
+        </div>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+        <div class="login-right">
+
+            <div class="login-card">
+
+                <div class="mobile-logo">
+                    🚆 <span>RailAlert</span>
+                </div>
+
+                <span class="small-heading">WELCOME BACK</span>
+
+                <h1>Staff Login</h1>
+
+                <p class="description">
+                    Sign in to access your railway operations dashboard.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="role">Select Staff Role</label>
+
+                    <select id="role" required>
+                        <option value="">Choose your role</option>
+                        <option value="station-master">Station Master</option>
+                        <option value="gate-operator">Gate Operator</option>
+                    </select>
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button type="submit">
+                        Sign In →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

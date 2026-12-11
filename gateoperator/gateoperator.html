@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gate Operator Dashboard | RailAlert</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="staff-layout">
+<aside class="staff-sidebar">
+    <div class="staff-logo"><span>🚆</span><div><h2>RailAlert</h2><p>Staff Portal</p></div></div>
+    <p class="menu-heading">GATE OPERATOR</p>
+    <nav>
+        <a href="#dashboard" class="staff-nav active">🏠 Dashboard</a>
+        <a href="#assignment" class="staff-nav">🚧 My Crossing</a>
+        <a href="#train-alerts" class="staff-nav">🚆 Train Alerts <span id="goUnreadCount">0</span></a>
+        <a href="#gate-status" class="staff-nav">🚦 Gate Status</a>
+        <a href="#history" class="staff-nav">📋 Operation History</a>
+        <a href="#profile" class="staff-nav">👤 My Profile</a>
+    </nav>
+    <div class="sidebar-bottom"><button onclick="logout()">↪ Sign Out</button></div>
+</aside>
+
+<main class="staff-main">
+<header class="staff-header">
+    <div><h2>Gate Operator Dashboard</h2><p>RailAlert / Gate Operator</p></div>
+    <div class="header-profile">
+        <button onclick="showSection('train-alerts')">🔔 <span id="goBellCount">0</span></button>
+        <div class="staff-avatar">GO</div>
+        <div><strong>Gate Operator</strong><small>Staff Account</small></div>
+    </div>
+</header>
+
+<section id="dashboard" class="staff-section">
+    <div class="dashboard-welcome"><div><span>GATE OPERATIONS</span>
+        <h1>Welcome, Gate Operator!</h1><p>View your crossing assignment and monitor railway alerts.</p></div>
+        <div class="today-date" id="todayDate"></div>
+    </div>
+    <div class="staff-stats">
+        <div class="staff-stat-card"><div class="stat-symbol blue">🚧</div><div><p>Assigned Crossing</p><h2>--</h2></div></div>
+        <div class="staff-stat-card"><div class="stat-symbol orange">🚆</div><div><p>Train Alerts</p><h2 id="goAlertCount">0</h2></div></div>
+        <div class="staff-stat-card"><div class="stat-symbol green">✓</div><div><p>Gate Status</p><h2>--</h2></div></div>
+        <div class="staff-stat-card"><div class="stat-symbol purple">📋</div><div><p>Today's Activities</p><h2 id="goActivityCount">0</h2></div></div>
+    </div>
+    <div class="staff-dashboard-grid">
+        <div class="staff-panel"><div class="panel-title"><div><h3>My Crossing Assignment</h3><p>Crossing details assigned to you</p></div>
+            <button onclick="showSection('assignment')">View Details →</button></div>
+            <div class="empty-state">Crossing assignment will appear here after backend integration.</div>
+        </div>
+        <div class="staff-panel"><div class="panel-title"><div><h3>Latest Train Alerts</h3><p>Important railway notifications</p></div>
+            <button onclick="showSection('train-alerts')">View All →</button></div>
+            <div id="goRecentAlerts" class="empty-state">No train alerts available yet.</div>
+        </div>
+    </div>
+    <div class="staff-panel"><div class="panel-title"><div><h3>Current Gate Status</h3><p>Latest verified crossing status</p></div>
+        <button onclick="showSection('gate-status')">View Status →</button></div>
+        <div class="empty-state">No verified gate status available yet.</div>
+        <div class="info-note">Gate status must come from verified backend or authorised hardware data. This website does not directly operate physical railway gates.</div>
+    </div>
+</section>
+
+<section id="assignment" class="staff-section">
+    <div class="section-heading"><h1>My Crossing</h1><p>View the railway crossing assigned to your staff account.</p></div>
+    <div class="staff-panel"><h3>Crossing Assignment Details</h3>
+        <div class="empty-state">No crossing assignment available yet.</div>
+    </div>
+</section>
+
+<section id="train-alerts" class="staff-section">
+    <div class="section-heading"><h1>Train Alerts</h1><p>View train approach notifications for your assigned crossing.</p></div>
+    <div class="staff-panel">
+        <div class="panel-title"><div><h3>Incoming Train Notifications</h3><p>Alerts sent by the Station Master</p></div>
+            <button id="enableSoundBtn" type="button" class="secondary-btn">🔊 Enable Alert Sound</button>
+        </div>
+        <div id="goAlertList" class="alert-list"><div class="empty-state">No train alerts available yet.</div></div>
+    </div>
+</section>
+
+<section id="gate-status" class="staff-section">
+    <div class="section-heading"><h1>Gate Status</h1><p>View the latest verified status of your assigned railway gate.</p></div>
+    <div class="staff-panel"><h3>Current Gate Information</h3>
+        <div class="empty-state">Verified gate status will appear here after backend integration.</div>
+        <div class="info-note">Status information is read-only. Physical gate operation requires an authorised railway control system, safety interlocks and verified hardware feedback.</div>
+    </div>
+</section>
+
+<section id="history" class="staff-section">
+    <div class="section-heading"><h1>Operation History</h1><p>Review recorded activities related to your assigned crossing.</p></div>
+    <div class="staff-panel"><h3>Alert and Acknowledgement History</h3>
+        <div id="goHistoryList" class="alert-list"><div class="empty-state">No operation history available yet.</div></div>
+    </div>
+</section>
+
+<section id="profile" class="staff-section">
+    <div class="section-heading"><h1>My Profile</h1><p>View your gate operator account information.</p></div>
+    <div class="staff-panel profile-card"><div class="profile-avatar">GO</div>
+        <h2>Gate Operator</h2><p>Staff profile information will appear after backend integration.</p>
+        <div class="profile-details">
+            <div><span>Role</span><strong>Gate Operator</strong></div>
+            <div><span>Staff Information</span><strong>Not available yet</strong></div>
+            <div><span>Assigned Crossing</span><strong>Not assigned yet</strong></div>
+        </div>
+    </div>
+</section>
+
+<footer class="staff-footer">RailAlert Staff Portal | Gate Operator Module</footer>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
